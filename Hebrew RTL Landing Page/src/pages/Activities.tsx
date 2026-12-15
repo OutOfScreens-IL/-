@@ -6,6 +6,7 @@ import {
 export default function Activities() {
   const vw = useViewport();
   const isMobile = vw < 768;
+  const isTablet = vw < 1024;
   const W = { maxWidth: 1200, margin: "0 auto", padding: isMobile ? "0 20px" : "0 48px" } as const;
 
   return (
@@ -82,38 +83,126 @@ export default function Activities() {
         </div>
       </section>
 
+    
       {/* ══ LEVELS ══ */}
-      <section style={{ backgroundColor: WHITE, padding: isMobile ? "72px 0" : "96px 0 104px" }}>
+      <section style={{
+        backgroundColor: WHITE,
+        padding: isMobile ? "72px 0" : "96px 0 104px"
+      }}>
         <div style={W}>
-          <div style={{ textAlign: "center", marginBottom: 52 }}>
+          <div style={{
+            textAlign: "center",
+            marginBottom: isMobile ? 44 : 56
+          }}>
             <h2 className="section-h2" style={{
-              fontSize: isMobile ? 34 : 44, fontWeight: 800, color: BLACK,
-              margin: 0, letterSpacing: "-0.022em", lineHeight: 1.1,
+              fontSize: isMobile ? 30 : 44,
+              fontWeight: 800,
+              color: BLACK,
+              margin: "0 0 12px",
+              letterSpacing: "-0.024em",
+              lineHeight: 1.1,
             }}>למי זה מתאים?</h2>
+
+            <p style={{
+              fontSize: 17,
+              color: MUTED,
+              margin: 0
+            }}>
+              פעילויות מותאמות לכל קהל ולכל מטרה
+            </p>
           </div>
 
-          <div className="levels-grid" style={{
-            display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24,
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: isMobile
+              ? "1fr"
+              : isTablet
+              ? "repeat(2, 1fr)"
+              : "repeat(4, 1fr)",
+            gap: 20
           }}>
             {[
-             { level: "יסודי", ages: "כיתות א׳–ו׳", desc: "פעילויות ממוקדות בשיתוף פעולה, תקשורת וחיבור חברתי, מותאמות לגיל ולדינמיקה הכיתתית.", accent: CORAL, bg: "#FEF0EE" },
-              { level: "על יסודי", ages: "כיתות ז׳–ט׳",  desc: "אתגרים שמפתחים מנהיגות, עצמאות וחשיבה תחת לחץ.",                        accent: GREEN, bg: "#EEF5EF" },
-              { level: "תיכון",    ages: "כיתות י׳–י״ב", desc: "חוויות עמוקות שמחזקות קשרי חברות ומכינות לחיים מחוץ לכיתה.",            accent: BLUE,  bg: "#EDF0F6" },
+              {
+                level: "בתי ספר יסודיים ועל־יסודיים",
+                ages: "כיתות א׳–י״ב",
+                desc: "ימי שיא, פעילויות ODT, ימי ספורט ותוכניות ערכיות המותאמות לכל שכבת גיל.",
+                accent: CORAL,
+                bg: "#FEF0EE"
+              },
+              {
+                level: "צוותי חינוך והוראה",
+                ages: "מורים וצוותים חינוכיים",
+                desc: "פעילויות גיבוש והעצמה לחיזוק התקשורת, שיתוף הפעולה ותחושת השייכות בצוות.",
+                accent: GREEN,
+                bg: "#EEF5EF"
+              },
+              {
+                level: "חברות וארגונים",
+                ages: "עובדים וצוותים מקצועיים",
+                desc: "ימי גיבוש חווייתיים לחיזוק עבודת הצוות, התקשורת והחיבור בין העובדים.",
+                accent: BLUE,
+                bg: "#EDF0F6"
+              },
+              {
+                level: "משפחות וקבוצות קטנות",
+                ages: "אירועים וקבוצות פרטיות",
+                desc: "פעילויות בוטיק בהתאמה אישית, המשלבות אתגרים, הנאה וזמן איכות משותף.",
+                accent: "#927019",
+                bg: "#FFF8DC"
+              },
             ].map(card => (
-              <div key={card.level} className="level-card" style={{
-                backgroundColor: WHITE, borderRadius: 20,
-                border: `1.5px solid ${BORDER}`, borderTop: `5px solid ${card.accent}`, overflow: "hidden",
-              }}>
-                <div style={{ backgroundColor: card.bg, padding: "24px 28px 20px" }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: card.accent, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 6 }}>
+              <div key={card.level}
+                className="level-card"
+                style={{
+                  backgroundColor: WHITE,
+                  borderRadius: 20,
+                  border: `1.5px solid ${BORDER}`,
+                  borderTop: `5px solid ${card.accent}`,
+                  overflow: "hidden",
+                  display: "flex",
+                  flexDirection: "column"
+                }}>
+                <div style={{
+                  backgroundColor: card.bg,
+                  padding: "24px 22px",
+                  minHeight: 140,
+                  boxSizing: "border-box",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center"
+                }}>
+                  <div style={{
+                    fontSize: 12,
+                    fontWeight: 700,
+                    color: card.accent,
+                    marginBottom: 10
+                  }}>
                     {card.ages}
                   </div>
-                  <div style={{ fontSize: 52, fontWeight: 800, color: card.accent, lineHeight: 0.95, letterSpacing: "-0.035em" }}>
+
+                  <div style={{
+                    fontSize: isMobile ? 28 : 30,
+                    fontWeight: 800,
+                    color: card.accent,
+                    lineHeight: 1.15,
+                    letterSpacing: "-0.025em"
+                  }}>
                     {card.level}
                   </div>
                 </div>
-                <div style={{ padding: "20px 28px 28px" }}>
-                  <p style={{ fontSize: 15, color: MUTED, margin: 0, lineHeight: 1.75 }}>{card.desc}</p>
+
+                <div style={{
+                  padding: "20px 22px 28px",
+                  flex: 1
+                }}>
+                  <p style={{
+                    fontSize: 15,
+                    color: MUTED,
+                    margin: 0,
+                    lineHeight: 1.75
+                  }}>
+                    {card.desc}
+                  </p>
                 </div>
               </div>
             ))}
