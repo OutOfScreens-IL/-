@@ -218,7 +218,11 @@ function Footer() {
           display: "flex", justifyContent: "space-between", alignItems: "center",
           color: "rgba(255,255,255,0.18)", fontSize: 12, flexWrap: "wrap", gap: 8,
         }}>
-          <span>© 2024 מחוץ למסכים. כל הזכויות שמורות.</span>
+          <span>© {new Date().getFullYear()} מחוץ למסכים. כל הזכויות שמורות.</span>
+          <span style={{ display: "flex", gap: 16 }}>
+            <Link to="/privacy" className="footer-link" style={{ fontSize: 12 }}>מדיניות פרטיות</Link>
+            <Link to="/accessibility" className="footer-link" style={{ fontSize: 12 }}>הצהרת נגישות</Link>
+          </span>
           <span style={{ direction: "ltr" }}>Made with ♥ in Israel</span>
         </div>
       </div>
