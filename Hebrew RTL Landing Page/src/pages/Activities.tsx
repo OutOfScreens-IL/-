@@ -58,7 +58,7 @@ export default function Activities() {
             {[
               { title: "יום שיא ספורטיבי",        desc: "יום פעילויות ספורטיבי עוצמתי עם תחנות, אתגרים ועבודת צוות.",              img: "/assets/mulekulot.jpeg", accent: CORAL },
               { title: "המרוץ למיליון", desc: "מרוץ משימות שכבתי מרגש ותחרותי שבסופו תוכרז הכיתה המנצחת.",                    img: "/assets/amazing.race.jpeg", accent: BLUE },
-              { title: "פעילות ODT",    desc: "פעילויות שמוציאות את בתלמידים מחוץ למסכים ומפתחות יכולות הנהגה, שיתוף פעולה והעצמה אישית.",            img: "/assets/ODT.jpeg", accent: GREEN },
+              { title: "פעילות ODT",    desc: "פעילויות שמוציאות את התלמידים מחוץ למסכים ומפתחות יכולות הנהגה, שיתוף פעולה והעצמה אישית.",            img: "/assets/ODT.jpeg", accent: GREEN },
             ].map(card => (
               <div key={card.title} className="activity-card" style={{
                 backgroundColor: WHITE, borderRadius: 20, overflow: "hidden",
